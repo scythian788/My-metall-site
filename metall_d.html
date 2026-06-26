@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Изделия и конструкции из нержавеющей стали в Оренбурге</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --accent-hover: #2980b9;
+            --success-color: #2ecc71;
+            --success-hover: #27ae60;
+            --bg-light: #f8f9fa;
+            --text-dark: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            background-color: #fff;
+            scroll-behavior: smooth; /* Плавная прокрутка */
+        }
+
+        /* Шапка сайта с процессом сварки нержавейки */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(44, 62, 80, 0.75)), 
+                        url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            color: #fff;
+            padding: 140px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 20px 0;
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            opacity: 0.95;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* Кнопка в шапке */
+        .btn-call {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #fff;
+            text-decoration: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-call:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Общие стили контейнеров и заголовков */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            font-size: 2rem;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 12px auto 0 auto;
+        }
+
+        /* Секция Преимущества */
+        .advantages-section {
+            background-color: var(--bg-light);
+            border-bottom: 1px solid #eef2f5;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .advantages-grid li {
+            background: #fff;
+            padding: 30px 25px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            border: 1px solid #eaeaea;
+        }
+
+        .advantages-grid h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        /* Секция Услуги (Наше производство) */
+        .services-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .services-list li {
+            background: var(--bg-light);
+            padding: 35px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .services-list li:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .services-list h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* Секция контактов */
+        .contacts-section {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 80px 20px;
+        }
+
+        .contacts-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contacts-wrapper h2 {
+            color: #fff;
+        }
+
+        .contacts-wrapper h2::after {
+            background-color: #fff;
+        }
+
+        .contact-info {
+            list-style: none;
+            padding: 0;
+            font-size: 1.3rem;
+            margin: 40px 0;
+        }
+
+        .contact-info li {
+            margin-bottom: 20px;
+        }
+
+        /* Большая кнопка вызова в контактах */
+        .phone-link {
+            display: inline-block;
+            background-color: var(--success-color);
+            color: #fff;
+            text-decoration: none;
+            padding: 16px 45px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+            margin-top: 10px;
+        }
+
+        .phone-link:hover {
+            background-color: var(--success-hover);
+            transform: scale(1.03);
+        }
+
+        /* Плавающая кнопка звонка в углу экрана */
+        .floating-call-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--success-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s, background-color 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-call-btn:hover {
+            background-color: var(--success-hover);
+            transform: scale(1.1);
+        }
+
+        /* Иконка трубки на SVG */
+        .phone-icon {
+            width: 24px;
+            height: 24px;
+            background: currentColor;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.56 11.56 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z'/></svg>") no-repeat center;
+            -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.56 11.56 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z'/></svg>") no-repeat center;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(46, 204, 113, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #1a252f;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            header { padding: 90px 20px; }
+            .floating-call-btn { bottom: 20px; right: 20px; width: 52px; height: 52px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Премиальные изделия из нержавеющей стали</h1>
+        <p>Качественное изготовление перил, поручней и нестандартных конструкций любой сложности в Оренбурге</p>
+        <a href="#contacts" class="btn-call">Заказать расчет и консультацию</a>
+    </header>
+
+    <section class="advantages-section">
+        <div class="container">
+            <h2>Наши преимущества</h2>
+            <ul class="advantages-grid">
+                <li>
+                    <h3>Собственное производство</h3>
+                    <p>Работаем без посредников, гарантируя строгий контроль качества на каждом этапе изготовления.</p>
+                </li>
+                <li>
+                    <h3>Точность и опыт</h3>
+                    <p>Профессиональное сварочное оборудование и мастера со стажем обеспечивают идеальные швы и долговечность.</p>
+                </li>
+                <li>
+                    <h3>Под ключ</h3>
+                    <p>Берем на себя всё: от замеров и составления технического плана до доставки и итогового монтажа.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <main class="container">
+        <h2>Наше производство</h2>
+        <ul class="services-list">
+            <li>
+                <h3>Поручни и перила</h3>
+                <p>Надежные, безопасные и эстетичные ограждения для лестниц, входных групп, балконов и пандусов.</p>
+            </li>
+            <li>
+                <h3>Декоративные изделия</h3>
+                <p>Элементы интерьера, дизайнерские детали и красивые эксклюзивные конструкции из шлифованной или зеркальной нержавейки.</p>
+            </li>
+            <li>
+                <h3>Резервуары и емкости</h3>
+                <p>Изготовление промышленных и бытовых баков, дополненных трубами, направляющими и соединительными узлами.</p>
+            </li>
+            <li>
+                <h3>Нестандартные конструкции</h3>
+                <p>Проектирование и сборка уникальных технических сооружений и деталей строго по вашим эскизам или чертежам.</p>
+            </li>
+        </ul>
+    </main>
+
+    <section class="contacts-section" id="contacts">
+        <div class="contacts-wrapper">
+            <h2>Контакты для заказа</h2>
+            <p>Свяжитесь напрямую со специалистом по производству для обсуждения деталей:</p>
+            
+            <ul class="contact-info">
+                <li><strong>Специалист по производству:</strong> Дамин</li>
+                <li><strong>Адрес:</strong> г. Оренбург, ул. Диагностики, д. 5</li>
+            </ul>
+
+            <a href="tel:+79878496321" class="phone-link">+7 (987) 849-63-21</a>
+        </div>
+    </section>
+
+    <a href="tel:+79878496321" class="floating-call-btn" title="Позвонить Дамину">
+        <div class="phone-icon"></div>
+    </a>
+
+    <footer>
+        <p>&copy; 2026 Производство металлоконструкций из нержавеющей стали.</p>
+    </footer>
+
+</body>
+</html>
